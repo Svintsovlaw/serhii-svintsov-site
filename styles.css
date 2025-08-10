@@ -1,0 +1,119 @@
+/* Modern, accessible, responsive styles with dark-gold, blue, and wenge palette */
+:root{
+  --bg: #0f1114;
+  --text: #f3f4f6;
+  --muted: #b6b9c3;
+  --brand-gold: #b8860b;  /* темнозолотистий */
+  --brand-blue: #1a4fb3;  /* синій */
+  --brand-wenge: #4b2e2b; /* венге */
+  --brand: var(--brand-blue);
+  --brand-2: var(--brand-gold);
+  --card: #171a1f;
+  --border: #293241;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg: #ffffff;
+    --text: #0a0a0a;
+    --muted: #5b6575;
+    --brand-gold: #8b6b02;
+    --brand-blue: #1f57c3;
+    --brand-wenge: #5a332f;
+    --brand: var(--brand-blue);
+    --brand-2: var(--brand-gold);
+    --card: #f6f8fb;
+    --border: #e5e8ef;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+     line-height:1.6; background:var(--bg); color:var(--text)}
+img{max-width:100%; height:auto; display:block}
+.container{max-width:1100px; margin:0 auto; padding:0 20px}
+.skip-link{position:absolute;left:-9999px;top:auto}
+.skip-link:focus{left:12px;top:12px;background:#000;color:#fff;padding:8px 12px;border-radius:6px;z-index:1000}
+
+/* Header */
+.site-header{position:sticky; top:0; backdrop-filter:saturate(180%) blur(8px);
+  background:color-mix(in oklab, var(--bg), transparent 12%); border-bottom:1px solid var(--border); z-index:999}
+.nav{display:flex;align-items:center;justify-content:space-between; min-height:56px}
+.logo{font-weight:700; letter-spacing:0.4px; text-decoration:none; color:var(--text)}
+.menu{display:flex; gap:16px; list-style:none; margin:0; padding:0}
+.menu a{color:var(--text); text-decoration:none}
+.nav-toggle{display:none}
+.theme-toggle{border:1px solid var(--border); background:transparent; padding:6px 10px; border-radius:8px; cursor:pointer}
+
+/* Hero */
+.hero{padding:56px 0 24px;
+  background:linear-gradient(135deg, color-mix(in oklab, var(--brand-wenge) 30%, var(--brand-2) 70%), var(--brand));
+  color:#fff}
+.hero-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:24px; align-items:center}
+.hero h1{font-size:clamp(28px, 4vw, 40px); line-height:1.2; margin:0 0 12px}
+.hero .accent{border-bottom:2px solid rgba(255,255,255,.65)}
+.badges{display:flex; gap:12px; list-style:none; margin:16px 0 0; padding:0; opacity:0.9}
+.badges li{border:1px solid rgba(255,255,255,.4); border-radius:999px; padding:6px 10px; font-size:14px}
+
+/* Sections */
+.section{padding:56px 0}
+.section.alt{background:var(--card)}
+h2{font-size:clamp(22px, 3vw, 28px); margin:0 0 16px}
+h3{margin:0 0 8px}
+.prose p{max-width:70ch}
+
+/* Cards & grids */
+.cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.card{background:var(--bg); border:1px solid color-mix(in oklab, var(--border), var(--brand-wenge) 12%); border-radius:12px; padding:16px}
+.timeline{list-style:none; padding:0; margin:0; border-left:2px solid var(--border)}
+.timeline li{padding:8px 0 8px 12px; margin-left:10px}
+.about-grid{display:grid; grid-template-columns:1.4fr .8fr; gap:24px}
+.ticks{list-style:none; padding:0; margin:12px 0 0}
+.ticks li{padding-left:26px; position:relative}
+.ticks li::before{content:"✓"; position:absolute; left:0; color:var(--brand-2)}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.stat{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center}
+.stat .num{font-size:22px; font-weight:700; display:block}
+
+/* Contact */
+.contact-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:16px; align-items:start}
+.form{display:grid; gap:10px}
+.form label{display:grid; gap:6px; font-size:14px}
+input, textarea{border:1px solid var(--border); background:var(--bg); color:var(--text); padding:10px 12px; border-radius:10px}
+.checkbox{display:flex; gap:8px; align-items:center}
+.form-row{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.form-note{font-size:12px; color:var(--muted)}
+.kv{list-style:none; padding:0; margin:0}
+.kv li{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed var(--border)}
+.kv li span:first-child{color:var(--muted)}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--border); padding:20px 0; background:color-mix(in oklab, var(--bg), transparent 8%)}
+.foot-grid{display:flex; align-items:center; justify-content:space-between}
+.foot-nav{display:flex; gap:12px}
+
+/* Buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:10px; border:1px solid var(--border); text-decoration:none; cursor:pointer; color:inherit}
+.btn.primary{background:var(--brand-gold); color:#111; border-color:var(--brand-gold)}
+.btn.ghost{background:transparent}
+.btn.small{padding:8px 10px; font-size:14px}
+
+/* Cookie banner */
+.cookie{position:sticky; bottom:0; width:100%; background:color-mix(in oklab, var(--bg), transparent 0%); border-top:1px solid var(--border); padding:12px 0}
+.cookie-grid{display:flex; align-items:center; justify-content:space-between; gap:12px}
+
+/* Responsive */
+@media (max-width: 900px){
+  .hero-grid, .cards, .about-grid, .contact-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(3, 1fr)}
+}
+@media (max-width: 640px){
+  .menu{display:none; position:absolute; top:56px; right:20px; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:10px; flex-direction:column; min-width:220px}
+  .nav-toggle{display:inline-flex; border:1px solid var(--border); background:transparent; padding:6px 10px; border-radius:8px; cursor:pointer}
+  .hero{padding-top:32px}
+  .cards{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+
+/* Focus */
+:focus-visible{outline: 2px solid var(--brand-2); outline-offset:3px}
